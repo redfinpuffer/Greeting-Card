@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <!-- 手机完美适配关键 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>母亲节快乐</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "华文行楷", "KaiTi", "STKaiti", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff5f9 0%, #ffe2ec 50%, #ffd6e7 100%);
+      padding: 15px;
+      overflow-x: hidden;
+    }
+
+    /* 顶部悬浮标题 适配手机 */
+    .blessing {
+      position: relative;
+      font-size: clamp(1.6em, 5vw, 2.2em);
+      color: #d45a7a;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-align: center;
+      animation: textFloat 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes textFloat {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-5px); }
+    }
+
+    /* 信封 手机自适应宽度 */
+    .envelope {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: #fff0f6;
+      border-radius: 20px;
+      padding: 50px 20px 90px;
+      box-shadow: 0 15px 35px rgba(210, 80, 150, 0.15);
+      overflow: hidden;
+      animation: envelopeIn 1s ease-out;
+    }
+
+    @keyframes envelopeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 信封封口盖 */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 140px;
+      background: #ffdae9;
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 2;
+      transform-origin: top center;
+    }
+
+    .envelope.open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* 信件内容 */
+    .letter {
+      background: #fff;
+      padding: 30px 15px 40px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 祝福文字 手机字体自适应 */
+    .extra-message {
+      color: #ad2761;
+      font-size: clamp(1.1em, 3.8vw, 1.25em);
+      line-height: 1.85;
+      display: none;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    .extra-message.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 按钮 手机适配 */
+    .btn {
+      position: absolute;
+      left: 50%;
+      bottom: 30px;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #e45179, #d63a6a);
+      color: #fff;
+      font-size: clamp(1em, 3.5vw, 1.15em);
+      padding: 10px 26px;
+      border: none;
+      border-radius: 22px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(228, 81, 121, 0.25);
+      transition: all 0.3s ease;
+      z-index: 9;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateX(-50%) scale(1.05);
+      background: linear-gradient(135deg, #d13d68, #bc2955);
+    }
+
+    .btn.hidden {
+      display: none;
+    }
+
+    /* 花朵装饰 自适应缩小 */
+    .flowers {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 10px;
+      width: 200px;
+      height: 90px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .flower {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      animation: sway 3.2s infinite ease-in-out alternate;
+      opacity: 0.9;
+    }
+
+    .flower1 { left: 10px; bottom: 0; animation-delay: 0s; }
+    .flower2 { left: 50px; bottom: 10px; animation-delay: 0.6s; }
+    .flower3 { left: 110px; bottom: 8px; animation-delay: 1.2s; }
+    .flower4 { left: 160px; bottom: 0; animation-delay: 1.8s; }
+
+    @keyframes sway {
+      from { transform: translateY(0) rotate(0deg); }
+      to { transform: translateY(-15px) rotate(-6deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blessing">亲爱的妈妈，母亲节快乐！</div>
+
+  <div class="envelope" id="envelope">
+    <div class="envelope-flap"></div>
+
+    <div class="letter">
+      <div class="extra-message" id="extraMsg">
+        谢谢您一直以来默默的付出与无私的关爱，<br>
+        愿您永远健康、平安、幸福，每天都笑容满面！<br><br>
+        您的爱如春风，温柔又坚定；<br>
+        您的怀抱，是我永远的港湾。<br>
+        无论我走多远，心中最牵挂的永远是您。<br>
+        妈妈，辛苦了，我永远爱您！❤️
+      </div>
+    </div>
+
+    <button class="btn" id="showMoreBtn">点击我，打开信封 💐</button>
+
+    <div class="flowers">
+      <svg class="flower flower1" viewBox="0 0 32 32">
+        <circle cx="16" cy="16" r="8" fill="#FFDDE7"/>
+        <circle cx="8" cy="8" r="6" fill="#DC6782"/>
+        <circle cx="24" cy="8" r="6" fill="#F8BBD0"/>
+        <circle cx="8" cy="24" r="6" fill="#E57373"/>
+        <circle cx="24" cy="24" r="6" fill="#FFDDE7"/>
+        <circle cx="16" cy="16" r="4" fill="#FFE082"/>
+      </svg>
+      <svg class="flower flower2" viewBox="0 0 32 32">
+        <circle cx="16" cy="8" r="6" fill="#FFC1E3"/>
+        <ellipse cx="14" cy="20" rx="8" ry="4" fill="#FF80AB"/>
+        <circle cx="22" cy="24" r="6" fill="#F8BBD0"/>
+        <circle cx="10" cy="16" r="5" fill="#D50060"/>
+        <circle cx="16" cy="16" r="3" fill="#FFF59D"/>
+      </svg>
+      <svg class="flower flower3" viewBox="0 0 32 32">
+        <ellipse cx="8" cy="16" rx="6" ry="8" fill="#FFDDE7"/>
+        <circle cx="16" cy="16" r="6" fill="#F06292"/>
+        <ellipse cx="24" cy="16" rx="6" ry="8" fill="#F8BBD0"/>
+        <circle cx="16" cy="16" r="3" fill="#FFE082"/>
+      </svg>
+      <svg class="flower flower4" viewBox="0 0 32 32">
+        <circle cx="16" cy="16" r="8" fill="#F8BBD0"/>
+        <ellipse cx="16" cy="10" rx="7" ry="3" fill="#FF80AB"/>
+        <circle cx="24" cy="10" r="4" fill="#FFDDE7"/>
+        <circle cx="8" cy="25" r="3" fill="#DC6782"/>
+        <circle cx="16" cy="16" r="3" fill="#DABBA3"/>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const btn = document.getElementById('showMoreBtn');
+    const extraMsg = document.getElementById('extraMsg');
+
+    btn.addEventListener('click', () => {
+      envelope.classList.add('open');
+      extraMsg.classList.add('show');
+      btn.classList.add('hidden');
+    });
+  </script>
+
+</body>
+</html>
